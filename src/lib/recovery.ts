@@ -13,6 +13,6 @@ export function buildRecoveryXdr(account:AccountData,claims:Claimable[],net:Netw
  for(const[code,issuer]of needTrust){b.addOperation(StellarSdk.Operation.changeTrust({asset:new StellarSdk.Asset(code,issuer)}));ops++}
  for(const c of claims){b.addOperation(StellarSdk.Operation.claimClaimableBalance({balanceId:c.id}));ops++}
  if(!ops)throw new Error('Nothing to recover in one transaction for this account.');
- return b.setTimeout(300).build().toXDR();
+ return b.setTimeout(3600).build().toXDR();
 }
 export function validateXdr(xdr:string,net:Network){const tx=StellarSdk.TransactionBuilder.fromXDR(xdr,NETWORKS[net].passphrase)as StellarSdk.Transaction;return{operations:tx.operations.map(o=>o.type),fee:tx.fee,signatures:tx.signatures.length,source:tx.source}}
