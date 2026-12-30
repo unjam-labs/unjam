@@ -13,3 +13,5 @@ code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
 textarea{display:block;width:100%;max-width:100%;background:#020617;color:#a5f3fc;border:1px solid #334155;border-radius:10px;padding:10px;margin:10px 0;word-break:break-all;overflow-wrap:anywhere;resize:vertical}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}footer{color:#94a3b8;margin-top:28px;overflow-wrap:break-word}
 @media(max-width:600px){main{padding:20px 14px 48px}.hero{padding:20px}.hero h2{font-size:26px}h1{font-size:32px}.row>*{width:100%}.card{padding:14px}}
+
+a{color:#7dd3fc;overflow-wrap:anywhere}
