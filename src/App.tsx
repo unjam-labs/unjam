@@ -80,11 +80,25 @@ export default function App(){
 {txHash&&<p className="fix">Submitted ✓ Transaction: <a href={`https://stellar.expert/explorer/${net==='testnet'?'testnet':'public'}/tx/${txHash}`} target="_blank" rel="noreferrer"><code>{txHash}</code></a> — refreshing your rescue plan…</p>}
 <p><b>On your phone, or no Freighter extension?</b> Use the fallback:</p><ol className="steps"><li><b>Copy the XDR</b> using the Copy XDR button below.</li><li>Open <a href="https://lab.stellar.org/" target="_blank" rel="noreferrer">Stellar Laboratory</a> on a computer, choose the same network, then Transactions → Import transaction and paste the XDR.</li><li>Tap the <b>Wallet extension</b> tab (never “Sign with secret key”), sign with Freighter, then Submit transaction.</li></ol><p><b>Sign and submit within 1 hour.</b> If it expires, run Diagnose again for a fresh XDR.</p><p>Unjam cannot sign for you and never sees your secret key. Never paste your secret key here or anywhere else.</p><textarea ref={xdrRef} readOnly value={xdr} rows={5} aria-label="Unsigned recovery transaction XDR"/><button onClick={copyXdr}>{copied?'Copied ✓':'Copy XDR'}</button>{copyErr&&<p className="err">{copyErr}</p>}<p className="meta"><b>What this transaction does:</b> <code>{meta}</code></p></section>}
   {!xdr&&meta&&<p className="demo">{meta}</p>}
-  <section className="grid">
-   <div className="card"><h3>Non-custodial by design</h3><p>Read-only Horizon lookups. Deterministic detectors, plain-language explanation, unsigned XDR only.</p></div>
-   <div className="card"><h3>What it checks today</h3><p>Claimable balances, trustlines, reserve math, issuer flags, failed transaction result codes, Soroban TTL guidance.</p></div>
-   <div className="card"><h3>Coming next</h3><p>SEP-24 anchor status, memo-required checks, sponsored reserves, Freighter one-click signing, x402 paid diagnosis API for wallets and other agents.</p></div>
-  </section>
+  <nav className="toc"><a href="#how">How it works</a><a href="#safe">Is it safe?</a><a href="#problems">Common problems</a><a href="#developers">For developers</a></nav>
+  <section id="how" className="card info-card"><h3>How it works</h3><ol className="steps">
+   <li><b>Paste your address.</b> Use your public Stellar address (starts with G) or a transaction hash. Pick Testnet or Mainnet to match your wallet.</li>
+   <li><b>Read the rescue plan.</b> Unjam checks what is stuck and says why, in plain words. No jargon first, details after.</li>
+   <li><b>Sign it yourself.</b> Tap Sign &amp; submit in Freighter and approve there. That one transaction adds the missing trustline and claims the money, if that is what was stuck.</li></ol></section>
+  <section id="safe" className="card info-card"><h3>Is it safe?</h3>
+   <p>Unjam never asks for your secret key or recovery phrase. If any page asks for those, close it. That includes us.</p>
+   <p>Unjam only reads public Stellar data and prepares an unsigned transaction. It cannot sign, cannot move your money, and never holds your keys. You check the transaction and sign it in your own wallet, so nothing happens without your approval.</p>
+   <p>Your last public address is saved on your own device so a refresh brings your plan back. Tap “Forget saved address” any time to clear it.</p></section>
+  <section id="problems" className="card info-card"><h3>Common stuck-money problems</h3><ul className="plain-list">
+   <li><b>“Someone sent USDC but I can't see it.”</b> Often it is waiting as a claimable balance because your wallet has no USDC trustline yet.</li>
+   <li><b>Missing trustline.</b> Stellar will not let a non-XLM asset land until your account opts in to hold it.</li>
+   <li><b>Not enough XLM reserve.</b> A new trustline locks a small XLM reserve. If your balance is too low, the claim fails.</li>
+   <li><b>Failed transaction, strange error code.</b> Paste the transaction hash and Unjam translates the code into what actually went wrong.</li>
+   <li><b>Wrong or missing memo.</b> Some exchanges need a memo to credit you. Unjam flags this area as coming next; for now, check the receiving service's instructions before resending.</li></ul></section>
+  <section id="developers" className="card info-card"><h3>For developers</h3>
+   <p>Unjam is open source. The detectors, plain-language explanations and unsigned-XDR builder are all in the repo, with starter issues if you want to help.</p>
+   <p><a href="https://github.com/unjam-labs/unjam" target="_blank" rel="noreferrer">GitHub repo</a> · <a href="https://github.com/unjam-labs/unjam/issues" target="_blank" rel="noreferrer">Open issues</a></p>
+   <p>Coming next: SEP-24 anchor status, memo-required checks, sponsored reserves, and a paid diagnosis API for wallets and other agents.</p></section>
   <footer>Unjam is open source. Never paste a secret key anywhere. Verify every transaction before signing.</footer>
  </main>
 }
